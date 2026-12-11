@@ -248,6 +248,17 @@ const engine = new Engine(GODOT_CONFIG);
 		try { var r = (e.requestFullscreen || e.webkitRequestFullscreen); if (r && !document.fullscreenElement) { var q = r.call(e); if (q && q.then) q.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (x) {} }).catch(function () {}); } } catch (x) {}
 	}, { passive: true });
 	document.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+	// thanh công cụ của trình duyệt ẩn/hiện làm cao màn hình đổi: ép khung game theo vùng nhìn thấy thật rồi báo cho Godot đổi cỡ
+	var cv = document.getElementById('canvas'), kh = 0;
+	function vua() {
+		var vv = window.visualViewport, w = Math.round(vv ? vv.width : innerWidth), h = Math.round(vv ? vv.height : innerHeight);
+		if (!cv || w < 50 || h < 50) return;
+		if (cv.style.width !== w + 'px' || cv.style.height !== h + 'px') { cv.style.width = w + 'px'; cv.style.height = h + 'px'; window.dispatchEvent(new Event('resize')); }
+	}
+	function vuaSau() { vua(); clearTimeout(kh); kh = setTimeout(vua, 120); setTimeout(vua, 400); }
+	if (window.visualViewport) { visualViewport.addEventListener('resize', vuaSau); visualViewport.addEventListener('scroll', vuaSau); }
+	addEventListener('resize', vuaSau); addEventListener('orientationchange', vuaSau); document.addEventListener('fullscreenchange', vuaSau);
+	setInterval(vua, 1000);
 	// máy chủ chạy thử trên máy mình: báo còn đang mở trang để nó khỏi tự tắt
 	if (['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0) setInterval(function () { fetch('/_song').catch(function () {}); }, 30000);
 	// ----- ứng dụng cài được (PWA): lưu đệm để mở lại không cần mạng, nhắc thêm vào màn hình chính -----
