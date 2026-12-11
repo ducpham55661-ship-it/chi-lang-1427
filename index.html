@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
 		<title>Chi Lăng 1427 — bản chơi thử trên web</title>
 		<style>
 html, body, #canvas {
@@ -98,6 +98,8 @@ body {
 #web-ghi-chu { position: absolute; bottom: 3%; width: 100%; text-align: center; color: #e8d9b0; font: 15px/1.4 sans-serif; text-shadow: 0 1px 3px #000; }
 html, body { overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 canvas { touch-action: none; }
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; }
+#canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; margin: 0; }
 #xoay { display: none; position: fixed; inset: 0; z-index: 99; background: #08080c; color: #f0dca0; font: 600 20px/1.5 sans-serif; text-align: center; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
 #xoay span { font-size: 64px; display: block; margin-bottom: 12px; }
 #cai { display: none; position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 98; background: #1b1410ee; color: #f0dca0; border: 1px solid #b8892f; border-radius: 10px; padding: 10px 14px; font: 600 15px/1.4 sans-serif; text-align: center; max-width: 86vw; }
