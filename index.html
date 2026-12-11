@@ -249,11 +249,13 @@ const engine = new Engine(GODOT_CONFIG);
 	}, { passive: true });
 	document.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
 	// thanh công cụ của trình duyệt ẩn/hiện làm cao màn hình đổi: ép khung game theo vùng nhìn thấy thật rồi báo cho Godot đổi cỡ
-	var cv = document.getElementById('canvas'), kh = 0;
+	var cv = document.getElementById('canvas'), kh = 0; setTimeout(vua, 0);
 	function vua() {
 		var vv = window.visualViewport, w = Math.round(vv ? vv.width : innerWidth), h = Math.round(vv ? vv.height : innerHeight);
 		if (!cv || w < 50 || h < 50) return;
-		if (cv.style.width !== w + 'px' || cv.style.height !== h + 'px') { cv.style.width = w + 'px'; cv.style.height = h + 'px'; window.dispatchEvent(new Event('resize')); }
+		['status', 'canvas'].forEach(function (id) { var el = document.getElementById(id); if (el) { el.style.width = w + 'px'; el.style.height = h + 'px'; } });
+		var rs = document.documentElement.style; if (rs.height !== h + 'px') { rs.height = h + 'px'; document.body.style.height = h + 'px'; window.dispatchEvent(new Event('resize')); }
+		if (window.scrollY || window.scrollX) scrollTo(0, 0);
 	}
 	function vuaSau() { vua(); clearTimeout(kh); kh = setTimeout(vua, 120); setTimeout(vua, 400); }
 	if (window.visualViewport) { visualViewport.addEventListener('resize', vuaSau); visualViewport.addEventListener('scroll', vuaSau); }
