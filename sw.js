@@ -1,5 +1,5 @@
 // Chi Lang 1427 - luu dem de mo lai khong can mang. Tu sinh boi dung-web.py, dung sua tay.
-const PB = 'chilang-20261212-0106-32f80723';
+const PB = 'chilang-20261212-0215-ad269f16';
 const TEP = ["./", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "index.jpg", "index.js", "index.pck", "index.wasm", "manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(PB).then(c => c.addAll(TEP)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('chilang-') && k !== PB).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
